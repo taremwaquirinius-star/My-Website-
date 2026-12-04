@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="QUIRI TECH 5.0 — learn technology, practise coding, build projects and connect with a learning community.">
+<meta name="color-scheme" content="dark">
+<title>QUIRI TECH 5.0 — Learning & Community Platform</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#192840;--text:#eef4ff;--muted:#9fb0c8;--accent:#36c5a5;--line:#2b3b55;--danger:#ff7272}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:11px 14px;background:var(--accent);color:#06251f;font-weight:700;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#542b38;color:#ffe7ec}
+button:disabled{opacity:.55;cursor:not-allowed}input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0c1728;color:var(--text);margin:6px 0 14px}
+textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:14px;margin-top:5px}
+header{position:sticky;top:0;z-index:5;padding:14px 18px;background:#0b1220;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:21px;font-weight:800;letter-spacing:1px}.brand span{color:var(--accent)}
+main{max-width:950px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h1,h2,h3{margin:0 0 12px}p{color:var(--muted);line-height:1.5}.hidden{display:none!important}
+.auth{max-width:460px;margin:35px auto}.tabs,.nav,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button.active,.nav button.active{background:var(--accent);color:#06251f}
+.profile-head{display:flex;align-items:center;gap:14px}.avatar{width:62px;height:62px;border-radius:50%;background:var(--panel2);border:2px solid var(--accent);display:grid;place-items:center;overflow:hidden;font-size:24px;font-weight:bold;flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover}.notice{font-size:13px;color:var(--muted);padding:11px;background:#0c1728;border-radius:10px}
+.status{min-height:20px;font-size:13px;color:var(--muted);margin:8px 0}.post{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.post-head{display:flex;align-items:center;gap:10px}.post-head .avatar{width:42px;height:42px;font-size:17px}
+.post-media{width:100%;max-height:480px;object-fit:contain;background:#07101d;border-radius:12px;margin-top:10px}
+.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.small{font-size:12px;color:var(--muted)}
+.user-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.user-row:last-child{border:0}.user-row strong{display:block}.user-row span{font-size:12px;color:var(--muted)}
+.chat-box{height:300px;overflow:auto;background:#0c1728;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.bubble{max-width:85%;padding:10px 12px;border-radius:12px;background:var(--panel2);margin:8px 0;overflow-wrap:anywhere}
+.bubble.mine{margin-left:auto;background:#145c50}.bubble .small{display:block;margin-top:5px}
+.inline{display:flex;gap:8px;align-items:center}.inline>*{flex:1}
+.preview{max-width:100%;max-height:260px;border-radius:12px;margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+.system-status{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:#0c1728;font-size:12px;color:var(--muted)}
+.system-dot{width:8px;height:8px;border-radius:50%;background:#46e0bd;display:inline-block}.system-dot.offline{background:#ff9b75}
+.message-meta{display:block;color:#9fb0c8;font-size:10px;margin-top:4px;text-align:right}
+.empty-state{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+button:focus-visible,a:focus-visible{outline:3px solid #8bf3dc;outline-offset:3px}
+
+@media(max-width:600px){main{padding:10px}.card{padding:13px}.nav button{flex:1;min-width:40%}.inline{display:block}}
+.story-list,.reel-grid,.explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.story-tile,.reel-tile{background:#0c1728;border:1px solid var(--line);border-radius:13px;padding:10px;min-height:100px}
+.story-ring{width:58px;height:58px;border-radius:50%;border:3px solid var(--accent);padding:3px;display:grid;place-items:center;margin-bottom:7px}
+.story-ring .avatar{width:46px;height:46px}
+.call-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+video.call-video{width:100%;max-height:340px;background:#050a12;border-radius:12px}
+.metric{display:inline-block;background:#0c1728;border:1px solid var(--line);padding:7px 10px;border-radius:10px;margin:4px}
+.comment{padding:8px;border-bottom:1px solid var(--line)}
+.reel-tile video,.reel-tile img{width:100%;max-height:220px;object-fit:cover;border-radius:10px}
+
+
+/* QUIRI TECH learning-first dashboard upgrade */
+:root{--accent:#46e0bd;--bg:#07111f;--panel:#101e32;--panel2:#172b45;--line:#29415e}
+body{background:radial-gradient(ellipse at 10% 0%,#102c3b 0,transparent 38%),var(--bg)}
+header{backdrop-filter:blur(14px);background:rgba(7,17,31,.94)}
+main{max-width:1180px}
+#appArea>.card:first-child{background:linear-gradient(125deg,#123c48,#14233c 65%,#1d2948);border-color:#31566a;box-shadow:0 14px 36px #0003}
+.nav{gap:7px}.nav button{font-size:13px;padding:10px 12px}
+.nav button.active{box-shadow:0 0 0 3px #46e0bd22}
+.dash-welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:4px 0 16px}
+.dash-welcome h2{font-size:clamp(22px,4vw,32px);margin-bottom:5px}.dash-kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.dash-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.dash-stat{padding:13px;border:1px solid #ffffff18;border-radius:14px;background:#07182788}.dash-stat strong{display:block;font-size:23px;color:var(--accent)}.dash-stat span{font-size:12px;color:var(--muted)}
+.learning-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.course-card{background:linear-gradient(145deg,#172d46,#101c30);border:1px solid var(--line);border-radius:15px;padding:15px;display:flex;flex-direction:column;gap:9px}
+.course-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#254a55;font-size:23px}
+.course-card h3{margin:0}.course-card p{font-size:13px;margin:0;flex:1}.progress-track{height:8px;background:#07111f;border-radius:20px;overflow:hidden}.progress-fill{height:100%;background:linear-gradient(90deg,#36c5a5,#8be6c9);border-radius:20px}
+.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,280px);gap:14px}.lesson-body{line-height:1.7;color:#e4edf9}.lesson-body h3{margin-top:18px;color:var(--accent)}.lesson-body pre,.lesson-body code{background:#07111f;border:1px solid var(--line);border-radius:8px;padding:10px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9f5e5}
+.lesson-list button{display:block;width:100%;text-align:left;margin:5px 0;background:#0c1728;color:var(--text);border:1px solid var(--line)}
+.lesson-list button.current{border-color:var(--accent);background:#173a40}
+.quiz-option{display:block;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#0c1728}
+.discussion-item{padding:12px 0;border-bottom:1px solid var(--line)}.tag{display:inline-block;font-size:11px;padding:4px 8px;border-radius:20px;background:#1c3b48;color:#a8f5e1}
+#learningPanel .notice{margin:10px 0}
+@media(max-width:700px){.lesson-layout{grid-template-columns:1fr}.dash-stats{grid-template-columns:repeat(3,1fr)}.dash-stat{padding:9px}.dash-stat strong{font-size:19px}}
+
+
+/* QUIRI TECH 2.1 — responsive polish and Learning Studio */
+:root{--accent:#55e6c1;--bg:#07101d;--panel:#101d30;--panel2:#192b43;--line:#2b405d}
+html{scroll-behavior:smooth}body{min-height:100vh}
+button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{box-shadow:0 8px 25px #0002}
+.brand{display:flex;align-items:center;gap:7px}.brand:before{content:"Q";display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--accent);color:#06251f;font-size:17px}
+.nav{position:sticky;top:62px;z-index:4;padding:8px 0;background:#07101de8;backdrop-filter:blur(12px)}
+.nav button{white-space:nowrap}
+.card{box-shadow:0 8px 24px #00000012}
+.dash-welcome{padding:8px 0}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.quick-tile{background:linear-gradient(145deg,#19364a,#122239);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:105px}
+.quick-tile strong{display:block;font-size:15px;margin:7px 0 3px}.quick-tile span{font-size:12px;color:var(--muted)}
+.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.studio-output{width:100%;height:230px;border:1px solid var(--line);border-radius:12px;background:white}
+.note-status{min-height:18px}
+#studioCode{font-family:ui-monospace,monospace;min-height:190px}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#173c42;color:#a9f5e4;font-size:12px}
+.empty-state{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+#homePanel .post:first-child{border-top:0}
+@media(max-width:600px){
+ header{padding:12px}.nav{top:55px;overflow-x:auto;flex-wrap:nowrap;padding:8px 0}
+ .nav button{flex:0 0 auto;min-width:max-content}
+ .dash-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dash-stat strong{font-size:18px}
+ .hero-actions button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* QUIRI TECH 2.2 — accessibility, clarity and mobile usability */
+button{min-height:42px}input,textarea,select{min-height:44px}
+button:focus-visible,.user-row:focus-visible{outline:3px solid #8bf3dc;outline-offset:3px}
+.course-card button{margin-top:4px}
+.lesson-body pre{overflow-x:auto}
+#discussionList,#feedList,#usersList,#exploreResults{overflow-wrap:anywhere}
+.status[role="status"]{aria-live:polite}
+@media(max-width:420px){.dash-stat strong{font-size:16px}.dash-stat span{font-size:10px}.profile-head{align-items:flex-start}}
+
+/* QUIRI TECH 3.0 refinements */
+.form-hint{font-size:12px;color:var(--muted);margin-top:-8px}
+.message-meta{font-size:11px;color:#b7d4d0;margin-top:5px}
+.progress-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}.backup-actions button{flex:1;min-width:140px}
+.status{overflow-wrap:anywhere}
+@media(max-width:600px){.backup-actions button{width:100%}}
+
+.ai-chat-intro{color:var(--muted)}
+#aiChatBox .bubble p{white-space:pre-wrap;margin:6px 0 0;color:var(--text)}
+details summary{cursor:pointer;font-weight:700}
+
+/* QUIRI TECH 4.0 — membership plans and final mobile polish */
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.plan-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(145deg,#172d46,#101c30);display:flex;flex-direction:column;gap:10px}
+.plan-card.featured{border-color:var(--accent);box-shadow:0 0 0 2px #55e6c122}
+.plan-price{font-size:25px;font-weight:800;color:var(--accent)}
+.plan-card ul{padding-left:19px;color:var(--muted);line-height:1.8;margin:0 0 8px}
+.plan-card button{margin-top:auto}
+.plan-status{padding:12px;border-radius:12px;background:#0c1728;border:1px solid var(--line);color:var(--muted);line-height:1.5}
+@media(max-width:520px){.plan-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">QUIRI <span>TECH</span></div><div id="headerUser" class="small hidden"></div></header>
+<main>
+<section id="authArea" class="auth card">
+<h1>Welcome to QUIRI TECH</h1><p>Create an account or log in on this or another phone.</p>
+<div class="tabs"><button id="showLogin">Login</button><button id="showRegister" class="secondary">Create account</button></div>
+<form id="loginForm"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" required><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><button id="loginBtn">Login</button></form>
+<form id="registerForm" class="hidden"><label>Your name</label><input id="regName" maxlength="40" required><label>Phone number (optional)</label><input id="regPhone" type="tel" maxlength="25"><label>Email</label><input id="regEmail" type="email" required><label>Password (at least 6 characters)</label><input id="regPassword" type="password" minlength="6" required><button id="registerBtn">Create account</button></form>
+<div id="authStatus" class="status" role="status"></div>
+<p class="notice">Keep your password private. Use a strong password that you do not use on other websites.</p>
+</section>
+
+<section id="appArea" class="hidden">
+<div class="system-status" role="status"><span id="networkDot" class="system-dot"></span><span id="networkStatus">Checking connection…</span><span>•</span><span>QUIRI TECH Academy & Community</span></div>
+<div class="card">
+<div class="profile-head"><div class="avatar" id="topAvatar">Q</div><div><h2 id="welcomeName">Welcome</h2><p id="welcomeEmail"></p></div></div>
+<nav class="nav"><button class="active" data-panel="homePanel">Home</button><button class="secondary" data-panel="learningPanel">Learning Academy</button><button class="secondary" data-panel="studioPanel">Learning Studio</button><button class="secondary" data-panel="createPanel">Create post</button><button class="secondary" data-panel="messagesPanel">Messages</button><button class="secondary" data-panel="storiesPanel">Stories</button><button class="secondary" data-panel="reelsPanel">Reels</button><button class="secondary" data-panel="explorePanel">Explore</button><button class="secondary" data-panel="callsPanel">Calls</button><button class="secondary" data-panel="mailPanel">Mail</button><button class="secondary" data-panel="aiPanel">QUIRI GPT</button><button class="secondary" data-panel="earnPanel">Grow & Earn</button><button class="secondary" data-panel="plansPanel">Plans</button><button class="secondary" data-panel="profilePanel">My profile</button><button class="secondary" data-panel="settingsPanel">Settings</button><button class="secondary" id="logoutBtn">Log out</button></nav>
+</div>
+
+<section id="homePanel" class="card"><div class="dash-welcome"><div><div class="dash-kicker">WELCOME TO YOUR DIGITAL CAMPUS</div><h2>Connect. Learn. Create.</h2><p>Your space to gain skills, build projects and grow with other learners.</p></div><button onclick="document.querySelector('[data-panel=learningPanel]').click()">Explore learning →</button></div><div class="quick-grid">
+<div class="quick-tile"><span>🎓 ACADEMY</span><strong>Structured courses</strong><span>Continue your learning path</span></div>
+<div class="quick-tile"><span>💬 COMMUNITY</span><strong>Learn together</strong><span>Ask questions and share ideas</span></div>
+<div class="quick-tile"><span>🧪 PRACTICE</span><strong>Build and test</strong><span>Use the Learning Studio</span></div>
+<div class="quick-tile"><span>🚀 PROJECTS</span><strong>Turn ideas into apps</strong><span>Practise one step at a time</span></div>
+</div><div class="hero-actions"><button onclick="document.querySelector('[data-panel=learningPanel]').click()">Continue learning</button><button class="secondary" onclick="document.querySelector('[data-panel=studioPanel]').click()">Open Learning Studio</button></div>
+<h2>Community feed</h2><p>Posts shared by QUIRI TECH members.</p><div id="feedStatus" class="status"></div><div id="feedList"></div></section>
+
+
+<section id="learningPanel" class="card hidden">
+ <div class="dash-welcome"><div><div class="dash-kicker">QUIRI TECH ACADEMY</div><h2>Learn. Practise. Build. Grow.</h2><p>Follow structured learning paths, practise skills and learn together with the community.</p></div><span class="tag">LEARNING FIRST</span></div>
+ <div class="dash-stats"><div class="dash-stat"><strong id="learningCourseCount">6</strong><span>Learning paths</span></div><div class="dash-stat"><strong id="learningCompleted">0</strong><span>Lessons completed</span></div><div class="dash-stat"><strong id="learningPercent">0%</strong><span>Overall progress</span></div></div>
+ <div class="card"><h3>Find a course</h3><input id="courseSearch" placeholder="Search coding, technology, AI..."><div id="courseGrid" class="learning-grid"></div></div>
+ <div id="courseWorkspace" class="card hidden"><div class="inline"><button id="backToCourses" class="secondary">← All courses</button><span id="courseProgressLabel" class="small"></span></div><h2 id="activeCourseTitle"></h2><p id="activeCourseDescription"></p><div class="progress-track"><div id="activeCourseProgress" class="progress-fill" style="width:0%"></div></div><div class="lesson-layout"><div><div id="lessonContent" class="lesson-body"></div><div id="lessonQuiz" class="card hidden"></div><div class="actions"><button id="completeLessonBtn">Mark lesson complete</button><button id="nextLessonBtn" class="secondary">Next lesson →</button></div><div id="lessonStatus" class="status"></div></div><aside class="card"><h3>Course lessons</h3><div id="lessonList" class="lesson-list"></div></aside></div></div>
+ <div class="card"><h3>Learning community</h3><p>Ask questions, share what you are building and help other learners.</p><label>Discussion topic</label><select id="discussionTopic"><option>HTML & CSS</option><option>JavaScript</option><option>Python</option><option>AI development</option><option>Kotlin & Android</option><option>Databases & Firebase</option><option>UI & UX Design</option><option>General technology</option></select><label>Your question or contribution</label><textarea id="discussionText" maxlength="1500" placeholder="What are you learning or where do you need help?"></textarea><button id="postDiscussionBtn">Share with learners</button><div id="discussionStatus" class="status"></div><div id="discussionList"></div></div>
+ <div class="card"><h3>Study groups</h3><p>Choose a subject community to follow. Group membership is saved to your QUIRI TECH account.</p><div class="learning-grid" id="studyGroups"></div><div id="groupStatus" class="status"></div></div>
+ <div class="notice">Your lesson progress and learning discussions are saved in the QUIRI TECH Firebase database. Access depends on your project's Firestore security rules.</div>
+</section>
+
+<section id="createPanel" class="card hidden"><h2>Create a post</h2><label>Write something</label><textarea id="postText" maxlength="2000" placeholder="What would you like to share?"></textarea>
+<label>Add a photo or video (optional)</label><input id="postFile" type="file" accept="image/*,video/*">
+<div id="postPreview"></div>
+<div id="imageTools" class="hidden"><label>Photo filter</label><select id="imageFilter"><option value="none">Original</option><option value="grayscale(1)">Black and white</option><option value="sepia(1)">Sepia</option><option value="contrast(1.25)">Higher contrast</option><option value="brightness(1.15)">Brighter</option></select></div>
+<button id="publishBtn">Publish post</button><div id="postStatus" class="status"></div>
+<p class="notice">Photos and videos are uploaded to Cloudinary. Post text and media links are saved in Firestore.</p></section>
+
+<section id="messagesPanel" class="card hidden"><h2>Messages</h2><p>Choose a QUIRI TECH member to open a private chat.</p>
+<label>Find a learner</label><input id="userSearch" placeholder="Search by display name">
+<p class="small">Only display names are shown here. Keep passwords, verification codes and private contact details out of public posts.</p><div id="usersList"></div><div id="chatArea" class="hidden"><h3 id="chatTitle">Conversation</h3><div id="chatBox" class="chat-box"></div>
+<form id="messageForm"><div class="inline"><input id="messageInput" placeholder="Write a message..." maxlength="2000"><button id="sendMessageBtn">Send</button></div></form><label>Attach photo, video or audio</label><input id="chatAttachment" type="file" accept="image/*,video/*,audio/*"><p class="form-hint">Voice recording needs microphone permission and browser MediaRecorder support.</p><button id="sendAttachmentBtn" class="secondary">Send attachment</button> <button id="recordVoiceBtn" class="secondary">Record voice message</button><button id="stopVoiceBtn" class="secondary" disabled>Stop recording</button><div id="chatStatus" class="status"></div></div>
+</section>
+
+
+<section id="storiesPanel" class="card hidden">
+<h2>Stories</h2><p>Share a photo or short video that stays available for 24 hours (expiry is checked when loading).</p>
+<label>Add to your story</label><input id="storyFile" type="file" accept="image/*,video/*"><label>Caption</label><input id="storyCaption" maxlength="180" placeholder="Add a caption">
+<button id="publishStoryBtn">Share story</button><div id="storyStatus" class="status"></div><div id="storiesList" class="story-list"></div>
+</section>
+<section id="reelsPanel" class="card hidden">
+<h2>QUIRI Reels</h2><p>Share and watch short videos.</p><label>Choose video</label><input id="reelFile" type="file" accept="video/*"><label>Caption</label><textarea id="reelCaption" maxlength="500" placeholder="Describe your reel"></textarea>
+<button id="publishReelBtn">Publish reel</button><div id="reelStatus" class="status"></div><div id="reelsList"></div>
+</section>
+<section id="explorePanel" class="card hidden"><h2>Explore QUIRI TECH</h2><p>Find members and discover posts.</p><label>Search posts and people</label><input id="exploreSearch" placeholder="Search names, captions or posts"><div id="exploreResults"></div></section>
+<section id="callsPanel" class="card hidden">
+<h2>Audio & video calls</h2><p>Choose a member from Messages first. Both users must be online, signed in and allow microphone/camera access. Some networks require a TURN server.</p>
+<div id="callPeerLabel" class="notice">No contact selected. Open Messages and choose a member.</div>
+<div class="call-controls"><button id="audioCallBtn">Start audio call</button><button id="videoCallBtn">Start video call</button><button id="answerCallBtn" class="secondary hidden">Answer incoming call</button><button id="declineCallBtn" class="danger hidden">Decline</button><button id="hangupCallBtn" class="danger" disabled>End call</button></div>
+<div id="callStatus" class="status"></div><div class="inline"><div><label>Your camera</label><video id="localCallVideo" class="call-video" autoplay muted playsinline></video></div><div><label>Other person</label><video id="remoteCallVideo" class="call-video" autoplay playsinline></video></div></div>
+<p class="small">Calls use browser WebRTC. Keep this page open during a call. This build uses a public STUN server only; some mobile networks need a properly configured TURN service, so calls may not connect on every network yet.</p>
+</section>
+<section id="mailPanel" class="card hidden">
+<h2>QUIRI Mail</h2><p>Compose an email or open Gmail. Direct Gmail inbox access needs Google OAuth setup and permission.</p>
+<label>Recipient</label><input id="mailTo" type="email" placeholder="recipient@example.com"><label>Subject</label><input id="mailSubject" maxlength="150" placeholder="Subject"><label>Message</label><textarea id="mailBody" maxlength="10000" placeholder="Write your email"></textarea>
+<button id="composeMailBtn">Open email app</button><button id="openGmailBtn" class="secondary">Open Gmail</button><p class="notice">This opens your email app; QUIRI TECH does not read or send mail from your Gmail account yet.</p>
+</section>
+
+
+<section id="aiPanel" class="card hidden">
+ <div class="dash-welcome"><div><div class="dash-kicker">YOUR LEARNING COMPANION</div><h2>QUIRI GPT</h2><p>Your general AI assistant: ask about technology, school subjects, writing, science, everyday questions and project ideas.</p></div><span class="pill">AI ASSISTANT</span></div>
+ <div class="notice">Free chat is part of QUIRI GPT. Replies must come through a secure server. Never put an AI provider secret key in this HTML file. The assistant can answer general questions as well as technology and learning questions.</div>
+ <label for="aiMode">What do you need help with?</label>
+ <select id="aiMode"><option value="tutor">Teach me step by step</option><option value="code">Explain or debug code</option><option value="project">Help plan a project</option><option value="general" selected>Any question / general help</option></select>
+ <div id="aiChatBox" class="chat-box" aria-live="polite"><div class="empty-state">Welcome to QUIRI GPT. Ask about technology or any other topic to begin.</div></div>
+ <label for="aiPrompt">Your message</label><textarea id="aiPrompt" maxlength="5000" placeholder="Example: Teach me JavaScript functions with a simple example."></textarea>
+ <div class="actions"><button id="sendAiBtn">Ask QUIRI GPT</button><button id="clearAiBtn" class="secondary">Clear chat</button></div>
+ <div id="aiStatus" class="status" role="status"></div>
+ <details class="notice"><summary>Administrator setup</summary><p>Deploy a separate secure backend and set its HTTPS address in Settings. The backend must verify Firebase ID tokens, limit requests and call the AI provider using a server-side secret. A backend is not included in this HTML file yet. Never paste API keys into this HTML file.</p></details>
+</section>
+
+<section id="plansPanel" class="card hidden">
+ <div class="dash-welcome"><div><div class="dash-kicker">QUIRI TECH MEMBERSHIP</div><h2>Choose your learning plan</h2><p>Core learning stays accessible. Optional plans can add tools as the platform grows.</p></div><span class="pill">PLANS PREVIEW</span></div>
+ <div class="plan-grid">
+  <article class="plan-card">
+   <span class="tag">START HERE</span><h3>Free Learner</h3><div class="plan-price">Free</div>
+   <ul><li>Free QUIRI GPT chat with fair-use limits</li><li>Learning Academy and core lessons</li><li>Learning Studio and personal notes</li><li>Community discussions and groups</li><li>Profile and basic messaging</li></ul>
+   <button class="secondary" type="button" data-plan="free">Keep Free Plan</button>
+  </article>
+  <article class="plan-card featured">
+   <span class="tag">QUIRI GPT PLUS</span><h3>Learner Plus — Monthly</h3><div class="plan-price">Monthly price to be announced</div>
+   <ul><li>Additional guided project resources</li><li>Expanded study and revision tools</li><li>Extra project templates</li><li>Priority learning support, if available</li></ul>
+   <button type="button" data-plan="plus-monthly">Request monthly plan information</button>
+   <hr style="border-color:var(--line);margin:14px 0"><h3>Learner Plus — Yearly</h3><div class="plan-price">Yearly price to be announced</div><button class="secondary" type="button" data-plan="plus-yearly">Request yearly plan information</button>
+  </article>
+  <article class="plan-card">
+   <span class="tag">FOR LEARNING GROUPS</span><h3>School & Club</h3><div class="plan-price">Contact for details</div>
+   <ul><li>Group learning spaces</li><li>Shared project activities</li><li>Organised learning resources</li><li>Setup support for approved groups</li></ul>
+   <button class="secondary" type="button" data-plan="school">Request group information</button>
+  </article>
+ </div>
+ <div class="plan-status" id="planStatus" role="status">Your current access remains Free unless an authorised subscription service confirms an upgrade. This page does not collect money or activate paid access.</div>
+ <div class="notice">Payment integration is not live yet. A real paid plan requires published prices and terms, secure server-side subscription checks, an approved payment merchant account and adult/authorised business oversight. Never enter a Mobile Money PIN or OTP here. Do not share payment details in messages.</div>
+</section>
+
+<section id="earnPanel" class="card hidden">
+ <div class="dash-welcome"><div><div class="dash-kicker">BUILD A SUSTAINABLE PLATFORM</div><h2>Grow & Earn</h2><p>Explore responsible ways QUIRI TECH could support its learning community.</p></div><span class="pill">PLATFORM PLANNING</span></div>
+ <div class="quick-grid">
+  <div class="quick-tile"><span>🎓 LEARNING</span><strong>Free learning paths</strong><span>Keep core lessons accessible to learners.</span></div>
+  <div class="quick-tile"><span>⭐ MEMBERSHIP</span><strong>Optional premium tools</strong><span>Consider extra project tools only after clear pricing and support are ready.</span></div>
+  <div class="quick-tile"><span>🧑‍💻 SERVICES</span><strong>Project support</strong><span>Offer age-appropriate tutoring or website services with appropriate adult oversight.</span></div>
+  <div class="quick-tile"><span>🤝 PARTNERSHIPS</span><strong>Education partners</strong><span>Work with schools, clubs and organisations.</span></div>
+ </div>
+ <h3>MTN Mobile Money</h3>
+ <p>MTN MoMo checkout is prepared as a secure server-side workflow, but remains inactive until an authorised adult/business representative completes merchant approval and adds the private server credentials. Never enter a MoMo PIN or OTP into QUIRI TECH.</p>
+ <div class="notice">The backend includes a product-price allowlist, authenticated payment requests and server-side status checks. Real collections remain disabled until an authorised adult/business representative completes MTN onboarding, configures the server and tests the integration. Never treat a pending request as a successful payment.</div>
+ <button id="paymentSetupInfo" class="secondary" type="button">View payment setup requirements</button>
+ <div id="paymentStatus" class="status" role="status"></div>
+ <h3>Before charging users</h3>
+ <ul><li>Publish clear prices, refund terms and support contacts.</li><li>Keep essential learning content available without requiring payment.</li><li>Use a trusted payment provider and server-side verification.</li><li>Protect users' personal information and obtain required permissions.</li></ul>
+</section>
+
+<section id="profilePanel" class="card hidden"><h2>My profile</h2><div class="profile-head"><div class="avatar" id="profileAvatar">Q</div><div><strong id="profileEmail"></strong><div class="small">Your public profile</div></div></div>
+<label>Profile picture</label><input id="avatarFile" type="file" accept="image/*"><button id="uploadAvatarBtn" class="secondary">Upload profile picture</button>
+<label>Display name</label><input id="profileName" maxlength="40" required><label>Phone number</label><input id="profilePhone" type="tel" maxlength="25"><label>Bio</label><textarea id="profileBio" maxlength="180" placeholder="Write a short introduction"></textarea>
+<button id="saveProfile">Save profile</button><div id="profileStatus" class="status"></div></section>
+
+<section id="settingsPanel" class="card hidden">
+<h2>Settings</h2>
+ <div class="card" style="margin:12px 0">
+  <h3>Connected services</h3>
+  <p>Set the HTTPS address of your deployed QUIRI TECH backend. Leave blank to use the same website origin. Do not enter secret API keys here.</p>
+  <label for="backendBaseUrl">Backend URL (HTTPS)</label><input id="backendBaseUrl" type="url" placeholder="https://your-backend.example.com">
+  <button id="saveBackendUrl" class="secondary" type="button">Save backend address</button>
+  <div id="backendStatus" class="status" role="status"></div>
+ </div>
+<p>Manage your QUIRI TECH account and preferences.</p>
+<div class="card" style="margin:12px 0">
+<h3>Account information</h3>
+<p id="settingsAccountEmail"></p>
+<p class="small">Your account is protected by Firebase Authentication.</p>
+</div>
+<div class="card" style="margin:12px 0">
+<h3>Password</h3>
+<p>For security, password changes are handled through Firebase email verification.</p>
+<button id="resetPasswordBtn" class="secondary">Send password reset email</button>
+<div id="settingsStatus" class="status"></div>
+</div>
+<div class="card" style="margin:12px 0">
+<h3>Privacy</h3>
+<p>Your profile name, profile picture, bio and posts may be visible to signed-in QUIRI TECH members. Do not publish private information.</p>
+</div>
+<div class="card" style="margin:12px 0">
+<h3>Notifications</h3>
+<label class="inline" style="justify-content:flex-start"><input id="notificationsToggle" type="checkbox" style="width:auto;margin:0 8px 0 0"> Enable browser notifications (where supported)</label>
+<p class="small">Notifications work only while this site is open and supported by your browser. Allow permission when prompted.</p>
+<button id="saveSettingsBtn" class="secondary">Save settings</button>
+</div>
+</section>
+
+<section id="studioPanel" class="card hidden">
+ <div class="dash-welcome"><div><div class="dash-kicker">YOUR PERSONAL WORKSPACE</div><h2>Learning Studio</h2><p>Practise coding, keep study notes and organise your next project.</p></div><span class="pill">PRACTISE • SAVE • IMPROVE</span></div>
+ <div class="studio-grid">
+  <div class="card">
+   <h3>🧪 HTML live playground</h3><p>Write HTML and CSS, then preview the result. Your code is only previewed on this device.</p>
+   <label for="studioCode">Your code</label>
+   <textarea id="studioCode" spellcheck="false" autocapitalize="off"><!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; padding: 20px; background: #eef8f5; }
+h1 { color: #087f70; }
+</style>
+</head>
+<body>
+<h1>Hello QUIRI TECH!</h1>
+<p>I am building my first project.</p>
+</body>
+</html></textarea>
+   <div class="actions"><button id="runStudioCode">Run preview</button><button id="resetStudioCode" class="secondary">Reset example</button></div>
+   <iframe id="studioPreview" class="studio-output" title="Your code preview" sandbox=""></iframe>
+   <p class="small">Tip: Try changing the heading, paragraph or background colour.</p>
+  </div>
+  <div class="card">
+   <h3>📝 My study notes</h3><p>Write reminders, explanations or ideas. Notes are saved in this browser on this device.</p>
+   <label for="studyNotes">Personal notes</label><textarea id="studyNotes" maxlength="12000" placeholder="Example: JavaScript variables use let or const..."></textarea>
+   <div class="actions"><button id="saveStudyNotes">Save notes</button><button id="clearStudyNotes" class="secondary">Clear notes</button></div>
+   <div id="notesStatus" class="status note-status" role="status"></div>
+  </div>
+  <div class="card">
+   <h3>🎯 My learning goals</h3><p>Choose a small goal you can work towards.</p>
+   <label for="goalInput">Add a goal</label><input id="goalInput" maxlength="100" placeholder="e.g. Finish JavaScript functions">
+   <button id="addGoalBtn">Add goal</button><div id="goalList"></div>
+   <p class="small">Goals are saved locally in this browser.</p>
+  </div>
+  <div class="card">
+   <h3>💡 Project checklist</h3><p>Use this simple checklist when building a website or app.</p>
+   <div id="projectChecklist">
+    <label><input type="checkbox" class="project-step" style="width:auto;margin-right:8px">Define the problem and users</label>
+    <label><input type="checkbox" class="project-step" style="width:auto;margin-right:8px">Sketch the screens</label>
+    <label><input type="checkbox" class="project-step" style="width:auto;margin-right:8px">Build one feature at a time</label>
+    <label><input type="checkbox" class="project-step" style="width:auto;margin-right:8px">Test on a phone</label>
+    <label><input type="checkbox" class="project-step" style="width:auto;margin-right:8px">Fix errors and make a backup</label>
+   </div>
+   <div class="progress-track"><div id="checklistProgress" class="progress-fill" style="width:0%"></div></div>
+   <p id="checklistLabel" class="small">0 of 5 steps complete</p>
+  </div>
+  <div class="card">
+   <h3>🗂️ Learning Studio backup</h3><p>Export your local code, notes, goals and checklist to keep a copy or move them to another browser.</p>
+   <div class="backup-actions"><button id="exportStudioBackup">Export my work</button><button id="importStudioBackup" class="secondary">Import backup</button></div>
+   <input id="studioBackupFile" type="file" accept="application/json,.json" class="hidden">
+   <div id="backupStatus" class="status" role="status"></div>
+   <p class="small">This backup excludes account passwords, messages, media and Firebase learning progress.</p>
+  </div>
+ </div>
+ <div class="notice">Learning Studio work is stored in this browser, not synced to your QUIRI TECH account. Export a backup before clearing browser data. Never save passwords here.</div>
+</section>
+</section>
+</main>
+<footer>QUIRI TECH • Learn • Build • Connect • Create • Version 5.1</footer>
+<noscript><div style="margin:16px;padding:14px;background:#542b38;color:#fff;border-radius:10px">Please open this .html page in a browser with JavaScript enabled. The Acode code editor output is not the app preview.</div></noscript>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+import {getFirestore,collection,query,where,getDocs,getDoc,addDoc,updateDoc,setDoc,doc,serverTimestamp,onSnapshot,orderBy,limit} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+// Existing QUIRI TECH Firebase project configuration.
+const firebaseConfig={
+ apiKey:"AIzaSyCdI3BYRoA9G1FK1VQgZwjQtFCfxelORy0",
+ authDomain:"quiri-tech-94719.firebaseapp.com",
+ projectId:"quiri-tech-94719",
+ storageBucket:"quiri-tech-94719.firebasestorage.app",
+ messagingSenderId:"605317464059",
+ appId:"1:605317464059:web:7e416b68eb5410a99a955e",
+ measurementId:"G-DZJD88GPZ4"
+};
+const CLOUDINARY_CLOUD_NAME="kyz21az3";
+const CLOUDINARY_UPLOAD_PRESET="xspuwkf8";
+// Cloudinary unsigned preset is public by design; configure upload limits and allowed formats in Cloudinary. Never place private API secrets in this file.
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let currentUser=null,currentProfile={},activeChatUser=null,stopChatListener=null,stopFeedListener=null;
+function status(id,msg,error=false){$(id).textContent=msg;$(id).style.color=error?"#ff9292":"#9fb0c8"}
+function errorText(e){const c=e?.code||"";const known={
+"auth/email-already-in-use":"That email already has an account. Please log in.",
+"auth/invalid-email":"Enter a valid email address.","auth/weak-password":"Use at least 6 characters for your password.",
+"auth/invalid-credential":"Email or password is incorrect.","auth/network-request-failed":"Check your internet connection.",
+"permission-denied":"Firebase blocked this action. Check your Firestore security rules.",
+"storage/unauthorized":"Upload permission was denied."
+};return known[c]||e?.message||"Something went wrong. Please try again."}
+function safeText(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeMediaURL(value=""){try{const u=new URL(String(value),location.href);return u.protocol==="https:"?u.href:""}catch(e){return ""}}
+function notifyUser(title,body){try{if(localStorage.getItem("quiriNotificationsEnabled")==="yes"&&"Notification" in window&&Notification.permission==="granted"&&document.hidden){new Notification(title,{body,icon:""})}}catch(e){}}
+function updateNetworkStatus(){const online=navigator.onLine;$("networkStatus").textContent=online?"You are online":"You are offline — check your connection";$("networkDot").classList.toggle("offline",!online)}
+window.addEventListener("online",updateNetworkStatus);window.addEventListener("offline",updateNetworkStatus);updateNetworkStatus();
+function avatarHTML(profile={},sizeClass=""){const url=safeMediaURL(profile.photoURL||"");return url?`<img src="${safeText(url)}" alt="Profile picture">`:safeText((profile.name||profile.email||"Q").charAt(0).toUpperCase())}
+function showAuth(register){$("registerForm").classList.toggle("hidden",!register);$("loginForm").classList.toggle("hidden",register);$("showRegister").classList.toggle("active",register);$("showRegister").classList.toggle("secondary",!register);$("showLogin").classList.toggle("active",!register);$("showLogin").classList.toggle("secondary",register);status("authStatus","")}
+$("showLogin").onclick=()=>showAuth(false);$("showRegister").onclick=()=>showAuth(true);
+document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));
+function showPanel(id){["homePanel","learningPanel","studioPanel","createPanel","messagesPanel","storiesPanel","reelsPanel","explorePanel","callsPanel","mailPanel","aiPanel","earnPanel","plansPanel","profilePanel","settingsPanel"].forEach(p=>$(p).classList.toggle("hidden",p!==id));document.querySelectorAll("[data-panel]").forEach(b=>{b.classList.toggle("active",b.dataset.panel===id);b.classList.toggle("secondary",b.dataset.panel!==id)});if(id==="messagesPanel")loadUsers();if(id==="storiesPanel")loadStories();if(id==="reelsPanel")loadReels();if(id==="explorePanel")loadExplore();if(id==="learningPanel")initLearning();if(id==="settingsPanel")loadBackendSettings()}
+async function getUserDoc(user){const q=query(collection(db,"users"),where("uid","==",user.uid));const snap=await getDocs(q);if(!snap.empty){const d=snap.docs[0];return {id:d.id,...d.data()}}const data={uid:user.uid,name:user.displayName||user.email.split("@")[0],email:user.email,phone:"",bio:"",photoURL:user.photoURL||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()};const ref=await addDoc(collection(db,"users"),data);return {id:ref.id,...data}}
+async function saveUserDoc(fields){const q=query(collection(db,"users"),where("uid","==",currentUser.uid));const snap=await getDocs(q);const data={...fields,uid:currentUser.uid,email:currentUser.email,updatedAt:serverTimestamp()};if(snap.empty)await addDoc(collection(db,"users"),{...data,createdAt:serverTimestamp()});else await updateDoc(doc(db,"users",snap.docs[0].id),data);currentProfile={...currentProfile,...fields}}
+function renderProfile(){const p=currentProfile||{};$("welcomeName").textContent="Welcome, "+(p.name||currentUser.displayName||"User");$("welcomeEmail").textContent=currentUser.email;$("headerUser").textContent=p.name||currentUser.email;$("headerUser").classList.remove("hidden");$("topAvatar").innerHTML=avatarHTML(p);$("profileAvatar").innerHTML=avatarHTML(p);$("profileEmail").textContent=currentUser.email;$("profileName").value=p.name||"";$("profilePhone").value=p.phone||"";$("profileBio").value=p.bio||""}
+$("registerForm").onsubmit=async e=>{e.preventDefault();$("registerBtn").disabled=true;status("authStatus","Creating your account...");try{const name=$("regName").value.trim(),phone=$("regPhone").value.trim(),cred=await createUserWithEmailAndPassword(auth,$("regEmail").value.trim().toLowerCase(),$("regPassword").value);await updateProfile(cred.user,{displayName:name});currentUser=cred.user;await saveUserDoc({name,phone,bio:"",photoURL:""});status("authStatus","Account created successfully.");$("registerForm").reset()}catch(e){status("authStatus",errorText(e),true)}finally{$("registerBtn").disabled=false}};
+$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginBtn").disabled=true;status("authStatus","Signing in...");try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim().toLowerCase(),$("loginPassword").value);$("loginForm").reset()}catch(e){status("authStatus",errorText(e),true)}finally{$("loginBtn").disabled=false}};
+$("logoutBtn").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){currentProfile={};if(stopChatListener)stopChatListener();if(stopFeedListener)stopFeedListener();cachedUsers=[];activeChatUser=null;if(stopIncomingListener)stopIncomingListener();if(stopCallDocListener)stopCallDocListener();closeCallMedia();$("appArea").classList.add("hidden");$("authArea").classList.remove("hidden");$("headerUser").classList.add("hidden");return}try{currentProfile=await getUserDoc(user);$("authArea").classList.add("hidden");$("appArea").classList.remove("hidden");renderProfile();$("settingsAccountEmail").textContent="Signed in as: "+user.email;showPanel("homePanel");startFeed();watchIncomingCalls()}catch(e){status("authStatus",errorText(e),true);$("authArea").classList.remove("hidden")}});
+$("saveProfile").onclick=async()=>{const name=$("profileName").value.trim();if(!name){status("profileStatus","Please enter a display name.",true);return}try{await updateProfile(currentUser,{displayName:name});await saveUserDoc({name,phone:$("profilePhone").value.trim(),bio:$("profileBio").value.trim(),photoURL:currentProfile.photoURL||""});renderProfile();status("profileStatus","Profile saved to Firestore.")}catch(e){status("profileStatus",errorText(e),true)}};
+
+async function uploadToCloudinary(file){if(!file)throw new Error("Choose a file first.");if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")&&!file.type.startsWith("audio/"))throw new Error("Choose an image, video or audio file.");const maxSize=file.type.startsWith("audio/")?15*1024*1024:file.type.startsWith("video/")?50*1024*1024:15*1024*1024;if(file.size>maxSize)throw new Error(file.type.startsWith("audio/")?"Choose audio smaller than 15 MB.":"Please choose a file smaller than 50 MB.");const data=new FormData();data.append("file",file);data.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);const res=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`,{method:"POST",body:data});const result=await res.json();if(!res.ok)throw new Error(result.error?.message||"Cloudinary upload failed.");return {url:result.secure_url,resourceType:result.resource_type,format:result.format}}
+$("avatarFile").onchange=()=>{const f=$("avatarFile").files[0];if(f&&f.type.startsWith("image/")){$("profileAvatar").innerHTML=`<img class="preview" src="${URL.createObjectURL(f)}" alt="Preview">`}};
+$("uploadAvatarBtn").onclick=async()=>{const f=$("avatarFile").files[0];$("uploadAvatarBtn").disabled=true;status("profileStatus","Uploading profile picture...");try{if(!f||!f.type.startsWith("image/"))throw new Error("Choose an image file.");const up=await uploadToCloudinary(f);await updateProfile(currentUser,{photoURL:up.url});await saveUserDoc({name:currentProfile.name||currentUser.displayName||"User",phone:currentProfile.phone||"",bio:currentProfile.bio||"",photoURL:up.url});renderProfile();$("avatarFile").value="";status("profileStatus","Profile picture uploaded and saved.")}catch(e){status("profileStatus",errorText(e),true)}finally{$("uploadAvatarBtn").disabled=false}};
+
+let selectedFile=null,selectedFilter="none";
+$("postFile").onchange=()=>{selectedFile=$("postFile").files[0]||null;selectedFilter="none";$("imageFilter").value="none";$("postPreview").innerHTML="";$("imageTools").classList.add("hidden");if(!selectedFile)return;const url=URL.createObjectURL(selectedFile);if(selectedFile.type.startsWith("image/")){$("postPreview").innerHTML=`<img id="localPreview" class="preview" src="${url}" alt="Post preview">`;$("imageTools").classList.remove("hidden")}else if(selectedFile.type.startsWith("video/"))$("postPreview").innerHTML=`<video class="preview" controls src="${url}"></video>`;else status("postStatus","Choose an image or video.",true)};
+$("imageFilter").onchange=()=>{selectedFilter=$("imageFilter").value;const img=$("localPreview");if(img)img.style.filter=selectedFilter};
+$("publishBtn").onclick=async()=>{const textValue=$("postText").value.trim();if(!textValue&&!selectedFile){status("postStatus","Write something or choose a photo/video.",true);return}$("publishBtn").disabled=true;status("postStatus","Publishing...");try{let mediaURL="",mediaType="text";if(selectedFile){const up=await uploadToCloudinary(selectedFile);mediaURL=up.url;mediaType=up.resourceType==="video"?"video":"image"}await addDoc(collection(db,"posts"),{uid:currentUser.uid,name:currentProfile.name||currentUser.displayName||"User",email:currentUser.email,photoURL:currentProfile.photoURL||"",text:textValue,mediaURL,mediaType,createdAt:serverTimestamp()});$("postText").value="";$("postFile").value="";$("postPreview").innerHTML="";$("imageTools").classList.add("hidden");selectedFile=null;status("postStatus","Post published.");showPanel("homePanel")}catch(e){status("postStatus",errorText(e),true)}finally{$("publishBtn").disabled=false}};
+function startFeed(){if(stopFeedListener)stopFeedListener();const q=query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50));stopFeedListener=onSnapshot(q,snap=>{const root=$("feedList");root.innerHTML="";if(snap.empty){root.innerHTML="<p>No posts yet. Create the first post.</p>";return}snap.forEach(d=>{const p=d.data(),el=document.createElement("article");el.className="post";const media=p.mediaType==="image"?`<img class="post-media" src="${safeText(safeMediaURL(p.mediaURL))}" alt="Post image">`:p.mediaType==="video"?`<video class="post-media" controls src="${safeText(safeMediaURL(p.mediaURL))}"></video>`:"";el.innerHTML=`<div class="post-head"><div class="avatar">${avatarHTML({name:p.name,photoURL:p.photoURL})}</div><div><strong>${safeText(p.name||"QUIRI TECH member")}</strong><div class="small">QUIRI TECH member</div></div></div><p>${safeText(p.text||"")}</p>${media}<div class="small">QUIRI TECH post</div>`;const likeBtn=document.createElement("button");likeBtn.className="secondary";likeBtn.textContent="Like";likeBtn.onclick=async()=>{try{likeBtn.disabled=true;await setDoc(doc(db,"posts",d.id,"likes",currentUser.uid),{uid:currentUser.uid,createdAt:serverTimestamp()});likeBtn.textContent="Liked"}catch(e){likeBtn.disabled=false;status("feedStatus",errorText(e),true)}};
+const commentInput=document.createElement("input");commentInput.placeholder="Write a comment...";commentInput.maxLength=500;
+const commentBtn=document.createElement("button");commentBtn.className="secondary";commentBtn.textContent="Comment";commentBtn.onclick=async()=>{const value=commentInput.value.trim();if(!value)return;try{await addDoc(collection(db,"posts",d.id,"comments"),{uid:currentUser.uid,name:currentProfile.name||"Member",text:value,createdAt:serverTimestamp()});commentInput.value="";status("feedStatus","Comment added.")}catch(e){status("feedStatus",errorText(e),true)}};
+const commentWrap=document.createElement("div");commentWrap.className="inline";commentWrap.append(commentInput,commentBtn);el.append(likeBtn,commentWrap);root.appendChild(el)})},e=>status("feedStatus",errorText(e),true))}
+let cachedUsers=[];
+function renderUsers(){const term=($("userSearch").value||"").trim().toLowerCase(),list=$("usersList");list.innerHTML="";cachedUsers.filter(u=>(u.name||"").toLowerCase().includes(term)).forEach(u=>{const row=document.createElement("button");row.type="button";row.className="user-row secondary";row.style.width="100%";row.style.textAlign="left";row.innerHTML=`<div class="avatar">${avatarHTML(u)}</div><div><strong>${safeText(u.name||"Member")}</strong><span>QUIRI TECH learner</span></div>`;row.onclick=()=>openChat(u);list.appendChild(row)});if(!list.children.length)list.innerHTML='<div class="empty-state">No members match that search.</div>'}
+async function loadUsers(){try{const snap=await getDocs(query(collection(db,"users"),limit(100)));cachedUsers=[];snap.forEach(d=>{const u=d.data();if(u.uid!==currentUser.uid)cachedUsers.push({...u,id:d.id})});renderUsers()}catch(e){$("usersList").textContent=errorText(e)}}
+$("userSearch").addEventListener("input",renderUsers);
+
+function chatId(a,b){return [a,b].sort().join("_")}
+async function openChat(user){activeChatUser=user;$("callPeerLabel").textContent="Selected contact: "+(user.name||"Member");$("chatArea").classList.remove("hidden");$("chatTitle").textContent="Chat with "+(user.name||"Member");try{$("messageInput").value=localStorage.getItem("quiriDraft_"+chatId(currentUser.uid,user.uid))||""}catch(e){}if(stopChatListener)stopChatListener();const id=chatId(currentUser.uid,user.uid),ref=collection(db,"chats",id,"messages"),q=query(ref,orderBy("createdAt","asc"),limit(100));let firstChatSnapshot=true;stopChatListener=onSnapshot(q,snap=>{const box=$("chatBox");box.innerHTML="";if(!firstChatSnapshot){snap.docChanges().forEach(change=>{if(change.type==="added"&&change.doc.data().senderUid!==currentUser.uid){notifyUser("New QUIRI TECH message",(user.name||"A member")+" sent you a message.")}})}firstChatSnapshot=false;snap.forEach(d=>{const m=d.data(),el=document.createElement("div");el.className="bubble"+(m.senderUid===currentUser.uid?" mine":"");el.innerHTML=`${safeText(m.text||"")}${m.mediaType==="audio"?`<audio controls src="${safeText(safeMediaURL(m.mediaURL))}"></audio>`:m.mediaType==="image"?`<img class="preview" src="${safeText(safeMediaURL(m.mediaURL))}" alt="Chat attachment">`:m.mediaType==="video"?`<video class="preview" controls playsinline src="${safeText(safeMediaURL(m.mediaURL))}"></video>`:""}<span class="small">${m.senderUid===currentUser.uid?"You":safeText(m.senderName||user.name||"Member")}</span><span class="message-meta">${m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"Just now"}</span>`;box.appendChild(el)});box.scrollTop=box.scrollHeight},e=>status("chatStatus",errorText(e),true))}
+$("messageInput").addEventListener("input",()=>{if(activeChatUser)try{localStorage.setItem("quiriDraft_"+chatId(currentUser.uid,activeChatUser.uid),$("messageInput").value)}catch(e){}});
+$("messageForm").onsubmit=async e=>{e.preventDefault();if(!activeChatUser)return;const textValue=$("messageInput").value.trim();if(!textValue)return;$("sendMessageBtn").disabled=true;try{const id=chatId(currentUser.uid,activeChatUser.uid);await addDoc(collection(db,"chats",id,"messages"),{text:textValue,senderUid:currentUser.uid,senderName:currentProfile.name||currentUser.displayName||"User",receiverUid:activeChatUser.uid,createdAt:serverTimestamp()});$("messageInput").value="";try{localStorage.removeItem("quiriDraft_"+id)}catch(e){}status("chatStatus","Message sent.")}catch(e){status("chatStatus",errorText(e),true)}finally{$("sendMessageBtn").disabled=false}};
+
+
+// ---------------- QUIRI TECH social features ----------------
+async function loadStories(){
+ const root=$("storiesList");root.innerHTML="Loading stories...";
+ try{const snap=await getDocs(query(collection(db,"stories"),orderBy("createdAt","desc"),limit(60)));root.innerHTML="";
+ const cutoff=Date.now()-24*60*60*1000;
+ snap.forEach(d=>{const s=d.data(),when=s.createdAt?.toMillis?.()||0;if(when&&when<cutoff)return;
+ const tile=document.createElement("div");tile.className="story-tile";
+ const mediaURL=safeMediaURL(s.mediaURL||"");if(!mediaURL)return;const media=s.mediaType==="video"?`<video class="post-media" controls playsinline preload="metadata" src="${safeText(mediaURL)}"></video>`:`<img class="post-media" loading="lazy" src="${safeText(mediaURL)}" alt="Story">`;
+ tile.innerHTML=`<strong>${safeText(s.name||"Member")}</strong>${media}<p>${safeText(s.caption||"")}</p>`;root.appendChild(tile)});
+ if(!root.children.length)root.textContent="No recent stories yet.";
+ }catch(e){root.textContent=errorText(e)}
+}
+$("publishStoryBtn").onclick=async()=>{
+ const f=$("storyFile").files[0];if(!f||(!f.type.startsWith("image/")&&!f.type.startsWith("video/"))){status("storyStatus","Choose a photo or video file.",true);return}
+ $("publishStoryBtn").disabled=true;status("storyStatus","Uploading story...");
+ try{const up=await uploadToCloudinary(f);await addDoc(collection(db,"stories"),{uid:currentUser.uid,name:currentProfile.name||"Member",caption:$("storyCaption").value.trim(),mediaURL:up.url,mediaType:up.resourceType==="video"?"video":"image",createdAt:serverTimestamp()});$("storyFile").value="";$("storyCaption").value="";status("storyStatus","Story shared.");loadStories()}
+ catch(e){status("storyStatus",errorText(e),true)}finally{$("publishStoryBtn").disabled=false}
+};
+async function loadReels(){
+ const root=$("reelsList");root.innerHTML="Loading reels...";
+ try{const snap=await getDocs(query(collection(db,"reels"),orderBy("createdAt","desc"),limit(40)));root.innerHTML="";
+ snap.forEach(d=>{const r=d.data(),tile=document.createElement("article");tile.className="reel-tile";
+ const mediaURL=safeMediaURL(r.mediaURL||"");if(!mediaURL)return;tile.innerHTML=`<strong>${safeText(r.name||"Member")}</strong><video controls playsinline preload="metadata" src="${safeText(mediaURL)}"></video><p>${safeText(r.caption||"")}</p>`;
+ root.appendChild(tile)});if(!root.children.length)root.textContent="No reels yet."
+ }catch(e){root.textContent=errorText(e)}
+}
+$("publishReelBtn").onclick=async()=>{
+ const f=$("reelFile").files[0];if(!f||!f.type.startsWith("video/")){status("reelStatus","Choose a video file.",true);return}
+ $("publishReelBtn").disabled=true;status("reelStatus","Uploading reel...");
+ try{const up=await uploadToCloudinary(f);await addDoc(collection(db,"reels"),{uid:currentUser.uid,name:currentProfile.name||"Member",caption:$("reelCaption").value.trim(),mediaURL:up.url,createdAt:serverTimestamp()});$("reelFile").value="";$("reelCaption").value="";status("reelStatus","Reel published.");loadReels()}
+ catch(e){status("reelStatus",errorText(e),true)}finally{$("publishReelBtn").disabled=false}
+};
+async function loadExplore(){
+ const root=$("exploreResults");root.innerHTML="Loading...";
+ try{const [posts,users]=await Promise.all([getDocs(query(collection(db,"posts"),orderBy("createdAt","desc"),limit(50))),getDocs(query(collection(db,"users"),limit(100)))]);
+ root.innerHTML="<h3>Members</h3>";users.forEach(d=>{const u=d.data();if(u.uid===currentUser.uid)return;const row=document.createElement("div");row.className="user-row";row.innerHTML=`<strong>${safeText(u.name||"Member")}</strong><span>QUIRI TECH learner</span>`;row.onclick=()=>{showPanel("messagesPanel");openChat(u)};root.appendChild(row)});
+ const heading=document.createElement("h3");heading.textContent="Recent posts";root.appendChild(heading);
+ posts.forEach(d=>{const p=d.data(),el=document.createElement("div");el.className="post";el.innerHTML=`<strong>${safeText(p.name||"Member")}</strong><p>${safeText(p.text||"")}</p>`;root.appendChild(el)});
+ }catch(e){root.textContent=errorText(e)}
+}
+$("exploreSearch").oninput=()=>{const term=$("exploreSearch").value.toLowerCase();$("exploreResults").querySelectorAll(".user-row,.post").forEach(el=>el.classList.toggle("hidden",!el.textContent.toLowerCase().includes(term)))};
+$("composeMailBtn").onclick=()=>{const to=encodeURIComponent($("mailTo").value.trim()),subject=encodeURIComponent($("mailSubject").value.trim()),body=encodeURIComponent($("mailBody").value);location.href=`mailto:${to}?subject=${subject}&body=${body}`};
+$("openGmailBtn").onclick=()=>window.open("https://mail.google.com/","_blank","noopener");
+
+// ---------------- Peer-to-peer audio/video calling ----------------
+let activeCallId=null,notifiedIncomingCallId=null,peerConnection=null,localStream=null,remoteStream=null,stopIncomingListener=null,stopCallDocListener=null,stopCandidateListener=null;
+const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
+function setCallStatus(message,error=false){status("callStatus",message,error)}
+function closeCallMedia(){
+ if(stopCandidateListener){stopCandidateListener();stopCandidateListener=null}
+ if(stopCallDocListener){stopCallDocListener();stopCallDocListener=null}
+ if(peerConnection){peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.close();peerConnection=null}
+ if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}
+ if(remoteStream){remoteStream.getTracks().forEach(t=>t.stop());remoteStream=null}
+ $("localCallVideo").srcObject=null;$("remoteCallVideo").srcObject=null;
+ $("hangupCallBtn").disabled=true;
+}
+async function preparePeer(callRef,isCaller){
+ peerConnection=new RTCPeerConnection(rtcConfig);remoteStream=new MediaStream();$("remoteCallVideo").srcObject=remoteStream;
+ peerConnection.ontrack=e=>e.streams[0].getTracks().forEach(t=>remoteStream.addTrack(t));
+ peerConnection.onicecandidate=async e=>{if(e.candidate){const side=isCaller?"callerCandidates":"calleeCandidates";await addDoc(collection(db,"calls",callRef.id,side),e.candidate.toJSON())}};
+ peerConnection.onconnectionstatechange=()=>{if(peerConnection&&["failed","disconnected","closed"].includes(peerConnection.connectionState))setCallStatus("Call connection ended or was interrupted.",true)};
+ const remoteSide=isCaller?"calleeCandidates":"callerCandidates";
+ stopCandidateListener=onSnapshot(collection(db,"calls",callRef.id,remoteSide),snap=>snap.docChanges().forEach(change=>{if(change.type==="added"&&peerConnection)peerConnection.addIceCandidate(new RTCIceCandidate(change.doc.data())).catch(()=>{})}));
+}
+async function startCall(kind){
+ if(!activeChatUser){setCallStatus("Open Messages and select a member first.",true);return}
+ try{
+  closeCallMedia();setCallStatus("Requesting microphone/camera permission...");
+  localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:kind==="video"});$("localCallVideo").srcObject=localStream;
+  const callRef=await addDoc(collection(db,"calls"),{callerUid:currentUser.uid,callerName:currentProfile.name||"Member",calleeUid:activeChatUser.uid,kind,status:"ringing",createdAt:serverTimestamp()});
+  activeCallId=callRef.id;await preparePeer(callRef,true);localStream.getTracks().forEach(track=>peerConnection.addTrack(track,localStream));
+  const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);await updateDoc(callRef,{offer:{type:offer.type,sdp:offer.sdp}});
+  $("hangupCallBtn").disabled=false;setCallStatus("Calling "+(activeChatUser.name||"member")+"...");
+  stopCallDocListener=onSnapshot(doc(db,"calls",callRef.id),async snap=>{const data=snap.data();if(!data)return;if(data.status==="answered"&&data.answer&&peerConnection&&!peerConnection.currentRemoteDescription)await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));if(data.status==="ended"){closeCallMedia();setCallStatus("The other person ended the call.")}});
+ }catch(e){closeCallMedia();setCallStatus("Call could not start: "+(e.message||errorText(e)),true)}
+}
+$("audioCallBtn").onclick=()=>startCall("audio");$("videoCallBtn").onclick=()=>startCall("video");
+async function watchIncomingCalls(){
+ if(stopIncomingListener)stopIncomingListener();
+ stopIncomingListener=onSnapshot(query(collection(db,"calls"),where("calleeUid","==",currentUser.uid),where("status","==","ringing"),limit(5)),snap=>{
+ const incoming=snap.docs.find(d=>d.data().callerUid!==currentUser.uid);if(!incoming){notifiedIncomingCallId=null;$("answerCallBtn").classList.add("hidden");$("declineCallBtn").classList.add("hidden");return;}
+ activeCallId=incoming.id;const data=incoming.data();if(notifiedIncomingCallId!==incoming.id){notifyUser("Incoming QUIRI TECH call",(data.callerName||"A member")+" is calling you.");notifiedIncomingCallId=incoming.id;}$("callPeerLabel").textContent="Incoming "+data.kind+" call from "+(data.callerName||"QUIRI TECH member");
+ $("answerCallBtn").classList.remove("hidden");$("declineCallBtn").classList.remove("hidden");showPanel("callsPanel");
+ });
+}
+$("answerCallBtn").onclick=async()=>{
+ try{if(!activeCallId) return;const callRef=doc(db,"calls",activeCallId);
+ const callSnap=await getDoc(callRef);if(!callSnap.exists())throw new Error("This call is no longer available.");const data=callSnap.data();localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:data.kind==="video"});$("localCallVideo").srcObject=localStream;
+ await preparePeer(callRef,false);localStream.getTracks().forEach(t=>peerConnection.addTrack(t,localStream));
+ await peerConnection.setRemoteDescription(new RTCSessionDescription(data.offer));const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);await updateDoc(callRef,{answer:{type:answer.type,sdp:answer.sdp},status:"answered"});
+ $("answerCallBtn").classList.add("hidden");$("declineCallBtn").classList.add("hidden");$("hangupCallBtn").disabled=false;setCallStatus("Connected. Keep this page open during the call.");
+ }catch(e){closeCallMedia();setCallStatus("Could not answer: "+(e.message||errorText(e)),true)}
+};
+$("declineCallBtn").onclick=async()=>{if(activeCallId)await updateDoc(doc(db,"calls",activeCallId),{status:"ended"});activeCallId=null;notifiedIncomingCallId=null;$("answerCallBtn").classList.add("hidden");$("declineCallBtn").classList.add("hidden");setCallStatus("Call declined.")};
+$("hangupCallBtn").onclick=async()=>{try{if(activeCallId)await updateDoc(doc(db,"calls",activeCallId),{status:"ended"})}catch(e){}closeCallMedia();activeCallId=null;notifiedIncomingCallId=null;setCallStatus("Call ended.")};
+
+
+// Chat attachments and voice notes
+async function sendChatMedia(file,forcedType){
+ if(!activeChatUser||!file){status("chatStatus","Choose a contact and a file first.",true);return}
+ try{status("chatStatus","Uploading attachment...");const up=await uploadToCloudinary(file);
+ const mediaType=forcedType||(file.type.startsWith("audio/")?"audio":up.resourceType==="video"?"video":"image");
+ await addDoc(collection(db,"chats",chatId(currentUser.uid,activeChatUser.uid),"messages"),{text:"",mediaURL:up.url,mediaType,senderUid:currentUser.uid,senderName:currentProfile.name||"Member",receiverUid:activeChatUser.uid,createdAt:serverTimestamp()});
+ status("chatStatus","Attachment sent.")
+ }catch(e){status("chatStatus",errorText(e),true)}
+}
+$("sendAttachmentBtn").onclick=async()=>{const f=$("chatAttachment").files[0];await sendChatMedia(f);$("chatAttachment").value=""};
+let voiceRecorder=null,voiceChunks=[];
+$("recordVoiceBtn").onclick=async()=>{
+ try{if(!activeChatUser)throw new Error("Choose a contact first.");if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined")throw new Error("Voice recording is not supported in this browser.");const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ voiceChunks=[];voiceRecorder=new MediaRecorder(stream);voiceRecorder.ondataavailable=e=>{if(e.data.size)voiceChunks.push(e.data)};
+ voiceRecorder.onstop=async()=>{const blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});stream.getTracks().forEach(t=>t.stop());await sendChatMedia(new File([blob],"voice-message.webm",{type:blob.type}),"audio")};
+ voiceRecorder.start();$("recordVoiceBtn").disabled=true;$("stopVoiceBtn").disabled=false;status("chatStatus","Recording voice message. Press Stop when finished.")
+ }catch(e){status("chatStatus",e.message||errorText(e),true)}
+};
+$("stopVoiceBtn").onclick=()=>{if(voiceRecorder&&voiceRecorder.state!=="inactive"){voiceRecorder.stop();$("recordVoiceBtn").disabled=false;$("stopVoiceBtn").disabled=true}};
+
+$("resetPasswordBtn").onclick=async()=>{try{await sendPasswordResetEmail(auth,currentUser.email);status("settingsStatus","Password reset email sent. Check your inbox.")}catch(e){status("settingsStatus",errorText(e),true)}};
+$("saveSettingsBtn").onclick=async()=>{const enabled=$("notificationsToggle").checked;try{if(enabled&&"Notification" in window&&Notification.permission==="default"){const permission=await Notification.requestPermission();if(permission!=="granted"){$("notificationsToggle").checked=false;throw new Error("Browser notification permission was not granted.")}}if(enabled&&!("Notification" in window))throw new Error("This browser does not support notifications.");localStorage.setItem("quiriNotificationsEnabled",enabled?"yes":"no");status("settingsStatus",enabled?"Notification preference saved. Notifications are available while the site is open.":"Notification preference saved.")}catch(e){status("settingsStatus",e.message||"Could not save this browser preference.",true)}};
+try{$("notificationsToggle").checked=localStorage.getItem("quiriNotificationsEnabled")==="yes"}catch(e){}
+
+
+// ---------------- QUIRI TECH LEARNING ACADEMY ----------------
+const learningCourses=[
+ {id:"html-css",title:"HTML & CSS Foundations",icon:"🌐",level:"Beginner",description:"Build your first web pages and style them for mobile and desktop.",lessons:[
+  {title:"How the web works",body:"<p>A website is made of files that a browser reads and displays. HTML gives a page its structure, CSS controls its appearance, and JavaScript adds behaviour.</p><h3>Remember</h3><p>Think of HTML as the structure, CSS as the design, and JavaScript as the actions.</p>"},
+  {title:"Your first HTML page",body:"<p>HTML uses elements written with tags. Most elements have an opening tag and a closing tag.</p><pre>&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;My first page&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Hello QUIRI TECH&lt;/h1&gt;\n  &lt;p&gt;I am learning HTML.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;</pre><p>Try changing the heading and paragraph in Acode.</p>"},
+  {title:"Text, links and images",body:"<p>Use headings for titles, paragraphs for normal text, links to open pages, and images to show pictures.</p><pre>&lt;h2&gt;My interests&lt;/h2&gt;\n&lt;a href=\"https://example.com\"&gt;Visit a site&lt;/a&gt;\n&lt;img src=\"photo.jpg\" alt=\"A description\"&gt;</pre><p>Always include useful alternative text for images.</p>"},
+  {title:"CSS colours and layout",body:"<p>CSS can be written in a style element or a separate stylesheet. Select an element and set properties.</p><pre>body {\n  font-family: Arial, sans-serif;\n  background: #f2f5f8;\n}\nh1 { color: teal; }</pre><p>Practise changing the background and heading colour.</p>"}
+ ],quiz:{q:"Which language controls the visual styling of a web page?",options:["HTML","CSS","SQL"],answer:1,explain:"CSS controls colours, spacing, typography and layout."}},
+ {id:"javascript",title:"JavaScript Programming",icon:"⚡",level:"Beginner → Intermediate",description:"Learn variables, data types, conditions, loops, functions and DOM interaction.",lessons:[
+  {title:"What JavaScript does",body:"<p>JavaScript makes web pages interactive. It can respond to clicks, calculate values, validate forms and update page content.</p><pre>console.log(\"Hello, QUIRI TECH!\");</pre>"},
+  {title:"Variables and values",body:"<p>Variables store information. Use <code>let</code> when a value may change and <code>const</code> when you will not reassign it.</p><pre>let learner = \"Alex\";\nconst year = 2026;\nlet score = 10;</pre><p>Common data types include strings, numbers, booleans, arrays and objects.</p>"},
+  {title:"Conditions and decisions",body:"<p>An if statement runs code when a condition is true.</p><pre>let score = 75;\nif (score >= 50) {\n  console.log(\"Pass\");\n} else {\n  console.log(\"Try again\");\n}</pre>"},
+  {title:"Loops and repetition",body:"<p>Loops repeat instructions. A for loop is useful when you know how many repetitions you need.</p><pre>for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}</pre>"},
+  {title:"Functions and parameters",body:"<p>A function groups instructions so you can reuse them. Parameters receive information when the function is called.</p><pre>function greet(name) {\n  return \"Hello, \" + name;\n}\nconsole.log(greet(\"Learner\"));</pre>"},
+  {title:"Working with the DOM",body:"<p>The Document Object Model (DOM) lets JavaScript read and change page elements.</p><pre>const heading = document.querySelector(\"h1\");\nheading.textContent = \"I built this!\";</pre><p>Try connecting a button click to a function.</p>"}
+ ],quiz:{q:"Which keyword declares a variable that can be reassigned?",options:["const","let","<p>"],answer:1,explain:"Use let when you need to assign a new value later."}},
+ {id:"python",title:"Python Programming",icon:"🐍",level:"Beginner",description:"Start programming with readable syntax, variables, decisions and functions.",lessons:[
+  {title:"Meet Python",body:"<p>Python is a general-purpose programming language used in automation, data analysis, websites and AI.</p><pre>print(\"Hello, world!\")</pre>"},
+  {title:"Variables and data types",body:"<p>Assign values using the equals sign. Python recognises text, integers, decimals and boolean values.</p><pre>name = \"Quiri\"\nage = 15\nlearning = True\nprint(name)</pre>"},
+  {title:"Decisions and loops",body:"<pre>score = 70\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Practise more\")</pre><p>Python uses indentation to show which instructions belong together.</p>"},
+  {title:"Functions",body:"<pre>def greet(name):\n    return \"Hello, \" + name\n\nprint(greet(\"Learner\"))</pre><p>Functions help organise reusable code.</p>"}
+ ],quiz:{q:"Which Python function displays text?",options:["echo()","print()","showText()"],answer:1,explain:"print() displays values in the output."}},
+ {id:"ai",title:"Introduction to AI",icon:"🤖",level:"Beginner",description:"Understand artificial intelligence, machine learning, prompts and responsible AI use.",lessons:[
+  {title:"What is artificial intelligence?",body:"<p>Artificial intelligence (AI) describes computer systems designed to perform tasks that normally require human-like abilities, such as recognising patterns or understanding language.</p><h3>Examples</h3><p>Translation tools, recommendation systems and voice assistants.</p>"},
+  {title:"Machine learning basics",body:"<p>Machine learning is a field of AI where systems learn patterns from examples or data. Data quality and careful testing matter.</p>"},
+  {title:"Writing clear prompts",body:"<p>A useful prompt states the goal, gives relevant context and describes the format you want.</p><pre>Goal: Explain HTML forms.\nLevel: Beginner.\nFormat: Steps and one short example.</pre>"},
+  {title:"Responsible AI",body:"<p>Check important information, protect personal data, respect copyright and do not treat AI output as automatically correct.</p>"}
+ ],quiz:{q:"What is a good habit when using AI for important information?",options:["Believe every answer","Verify important claims","Share passwords for better results"],answer:1,explain:"AI can make mistakes, so verify important information using reliable sources."}},
+ {id:"digital",title:"Digital Skills & Internet Safety",icon:"🔐",level:"Beginner",description:"Learn online research, privacy, strong account security and digital citizenship.",lessons:[
+  {title:"Using the internet wisely",body:"<p>Use specific search terms, compare trustworthy sources and check when information was published.</p>"},
+  {title:"Protecting accounts",body:"<p>Use unique passwords, enable two-step verification where available, and never share verification codes.</p>"},
+  {title:"Privacy and digital footprints",body:"<p>Think before posting. Information shared online can be copied or seen beyond the audience you expected.</p>"},
+  {title:"Recognising suspicious messages",body:"<p>Be careful with unexpected links, urgent requests, impersonation and offers that seem too good to be true. Verify through a separate trusted channel.</p>"}
+ ],quiz:{q:"What should you do with an unexpected message asking for your password?",options:["Send it quickly","Ignore the warning signs and click","Do not share it; verify the request"],answer:2,explain:"Legitimate services should not ask you to reveal your password in a message."}},
+ {id:"web-projects",title:"Building Real Web Projects",icon:"🛠️",level:"Intermediate",description:"Plan, build, test and improve small websites and interactive applications.",lessons:[
+  {title:"Plan a project",body:"<p>Start with the problem, audience and essential features. Sketch the screens before coding.</p>"},
+  {title:"Build in small steps",body:"<p>Create one feature at a time. Test it before adding the next feature, and keep backups of working versions.</p>"},
+  {title:"Debug and test",body:"<p>Read error messages carefully. Reproduce the problem, inspect the relevant code and test the fix on a small example.</p>"},
+  {title:"Publish responsibly",body:"<p>Test on different screen sizes, protect credentials, use secure database rules and explain what your app does with user data.</p>"}
+ ],quiz:{q:"What is the safest development habit before a major change?",options:["Delete the working version","Keep a backup of the working version","Skip testing"],answer:1,explain:"A backup lets you recover a known working version if an update causes problems."}},
+ {id:"kotlin-android",title:"Android App Development with Kotlin",icon:"📱",level:"Beginner",description:"Understand Android apps, Kotlin basics, screens, events and testing on a phone.",lessons:[
+  {title:"How Android apps work",body:"<p>An Android app is built from code, resources and a project configuration. Android Studio is the standard development environment, while Kotlin is a modern language supported by Android.</p><h3>Remember</h3><p>Start with a small screen and one working feature before adding more.</p>"},
+  {title:"Kotlin variables and values",body:`<p>Use <code>val</code> for a value you do not reassign and <code>var</code> when the value may change.</p><pre>val appName = "QUIRI TECH"
+var score = 0
+score = score + 1</pre>`},
+  {title:"Functions and decisions",body:`<p>Functions organise reusable actions. An <code>if</code> expression chooses what happens based on a condition.</p><pre>fun greet(name: String): String {
+    return "Hello, $name"
+}
+
+if (score >= 10) {
+    println("Goal reached")
+}</pre>`},
+  {title:"Screens and user actions",body:"<p>Android interfaces contain elements such as text, buttons and input fields. A button click should trigger one clear action, such as saving a note or opening another screen.</p><p>Plan the screen, connect the button action, then test the behaviour.</p>"},
+  {title:"Testing an Android project",body:"<p>Test on an emulator or a real device. Check different screen sizes, permissions, internet interruptions and error messages. Keep a backup before major changes.</p>"}
+ ],quiz:{q:"Which Kotlin keyword declares a value that cannot be reassigned?",options:["var","val","fun"],answer:1,explain:"val declares a read-only reference; var declares a reassignable variable."}},
+ {id:"databases-firebase",title:"Databases & Firebase Basics",icon:"🗄️",level:"Beginner → Intermediate",description:"Learn how apps store accounts, profiles and messages using cloud databases.",lessons:[
+  {title:"Why apps need databases",body:"<p>A database stores information so an app can retrieve it later. Examples include user profiles, course progress and messages.</p>"},
+  {title:"Documents and collections",body:`<p>In Firestore, documents store fields and collections group documents. Choose clear names and store only the information the feature needs.</p><pre>users / userId
+  name: "Learner"
+  email: "learner@example.com"</pre>`},
+  {title:"Reading and writing data",body:"<p>Apps read documents to display information and write documents when users save changes. Handle loading states and errors so users know what is happening.</p>"},
+  {title:"Database security rules",body:"<p>Security rules decide who can read or change data. Do not rely on hiding buttons in the interface. Test rules so users can access only the records they are allowed to use.</p>"}
+ ],quiz:{q:"What controls who can read or write Firestore data?",options:["Button colours","Firestore security rules","The page title"],answer:1,explain:"Firestore security rules enforce access permissions at the database."}},
+ {id:"ui-ux-design",title:"UI & UX Design Foundations",icon:"🎨",level:"Beginner",description:"Design clear, accessible and mobile-friendly screens before coding.",lessons:[
+  {title:"UI and UX meaning",body:"<p>User Interface (UI) is what people see and interact with. User Experience (UX) is how easy and useful the whole experience feels.</p>"},
+  {title:"Plan a screen",body:"<p>Identify the user's goal, place the most important action clearly and group related information together. Sketch a simple layout before coding.</p>"},
+  {title:"Mobile-first layouts",body:"<p>Design for a small screen first. Use readable text, comfortable tap targets, clear spacing and layouts that adapt to wider screens.</p>"},
+  {title:"Accessibility and feedback",body:"<p>Use clear labels, sufficient contrast, keyboard-friendly controls and helpful success or error messages. Never communicate status using colour alone.</p>"}
+ ],quiz:{q:"What is a useful mobile-first design habit?",options:["Use tiny buttons","Make controls easy to tap","Hide important labels"],answer:1,explain:"Comfortable tap targets and clear labels make mobile interfaces easier to use."}}
+];
+const studyGroupData=[{id:"web",name:"Web Developers",desc:"HTML, CSS and JavaScript"},{id:"programming",name:"Programming Club",desc:"Python and problem solving"},{id:"ai-group",name:"AI Explorers",desc:"Artificial intelligence and projects"},{id:"digital-group",name:"Digital Skills",desc:"Internet skills and online safety"},{id:"android-group",name:"Android Builders",desc:"Kotlin and Android app development"},{id:"database-group",name:"Database Builders",desc:"Firebase and app data"}];
+let learningReady=false,activeCourseId=null,activeLessonIndex=0,learningProgress={},passedCourseQuizzes={};
+function courseById(id){return learningCourses.find(c=>c.id===id)}
+async function initLearning(){
+ if(!currentUser)return;
+ try{const snap=await getDocs(query(collection(db,"learningProgress"),where("uid","==",currentUser.uid)));learningProgress={};snap.forEach(d=>{const x=d.data();learningProgress[x.courseId]=x.completed||[]});renderCourses();renderLearningStats();loadLearningDiscussions();renderStudyGroups();learningReady=true}
+ catch(e){status("discussionStatus","Learning data could not load: "+errorText(e),true);renderCourses()}
+}
+function renderLearningStats(){const all=learningCourses.reduce((n,c)=>n+c.lessons.length,0),done=Object.values(learningProgress).reduce((n,a)=>n+a.length,0);$("learningCourseCount").textContent=learningCourses.length;$("learningCompleted").textContent=done;$("learningPercent").textContent=Math.round(done/all*100)+"%"}
+function renderCourses(){const root=$("courseGrid");if(!root)return;const term=($("courseSearch")?.value||"").toLowerCase();root.innerHTML="";learningCourses.filter(c=>(c.title+" "+c.description+" "+c.level).toLowerCase().includes(term)).forEach(c=>{const done=(learningProgress[c.id]||[]).length,pct=Math.round(done/c.lessons.length*100),card=document.createElement("article");card.className="course-card";card.innerHTML=`<div class="course-icon">${c.icon}</div><span class="tag">${safeText(c.level)}</span><h3>${safeText(c.title)}</h3><p>${safeText(c.description)}</p><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="small">${done}/${c.lessons.length} lessons • ${pct}% complete</div><button data-course="${safeText(c.id)}">${pct===100?"Review course":"Continue learning"}</button>`;card.querySelector("button").onclick=()=>openLearningCourse(c.id);root.appendChild(card)});if(!root.children.length)root.textContent="No courses match that search."}
+async function openLearningCourse(id){activeCourseId=id;const course=courseById(id),done=learningProgress[id]||[];activeLessonIndex=course?course.lessons.findIndex((_,i)=>!done.includes(i)):0;if(activeLessonIndex<0)activeLessonIndex=0;$("courseWorkspace").classList.remove("hidden");$("courseWorkspace").scrollIntoView({behavior:"smooth",block:"start"});renderLearningCourse()}
+function renderLearningCourse(){const c=courseById(activeCourseId);if(!c)return;const done=learningProgress[c.id]||[],pct=Math.round(done.length/c.lessons.length*100);$("activeCourseTitle").textContent=c.icon+" "+c.title;$("activeCourseDescription").textContent=c.description;$("courseProgressLabel").textContent=done.length+" of "+c.lessons.length+" lessons complete";$("activeCourseProgress").style.width=pct+"%";$("lessonList").innerHTML="";c.lessons.forEach((l,i)=>{const b=document.createElement("button");b.className=(i===activeLessonIndex?"current ":"")+(done.includes(i)?"completed":"");b.textContent=(done.includes(i)?"✓ ":(i+1)+". ")+l.title;b.onclick=()=>{activeLessonIndex=i;renderLearningCourse()};$("lessonList").appendChild(b)});const l=c.lessons[activeLessonIndex];$("lessonContent").innerHTML=`<div class="dash-kicker">LESSON ${activeLessonIndex+1} OF ${c.lessons.length}</div><h2>${safeText(l.title)}</h2>${l.body}`;$("completeLessonBtn").textContent=done.includes(activeLessonIndex)?"Lesson completed ✓":"Mark lesson complete";$("completeLessonBtn").disabled=activeLessonIndex===c.lessons.length-1&&!done.includes(activeLessonIndex)&&!passedCourseQuizzes[c.id];$("nextLessonBtn").disabled=activeLessonIndex>=c.lessons.length-1;$("lessonQuiz").classList.toggle("hidden",activeLessonIndex!==c.lessons.length-1);if(activeLessonIndex===c.lessons.length-1)renderLessonQuiz(c);else $("lessonQuiz").innerHTML="";status("lessonStatus","")}
+function renderLessonQuiz(c){const q=c.quiz,root=$("lessonQuiz");root.innerHTML=`<h3>Course checkpoint</h3><p>${safeText(q.q)}</p>`;q.options.forEach((opt,i)=>{const label=document.createElement("label");label.className="quiz-option";const radio=document.createElement("input");radio.type="radio";radio.name="courseQuiz";radio.value=i;radio.style.width="auto";radio.style.marginRight="9px";label.append(radio,document.createTextNode(opt));root.appendChild(label)});const btn=document.createElement("button");btn.textContent="Check answer";btn.onclick=()=>{const selected=root.querySelector('input[name="courseQuiz"]:checked');if(!selected){status("lessonStatus","Choose an answer first.",true);return}const correct=Number(selected.value)===q.answer;if(correct)passedCourseQuizzes[c.id]=true;status("lessonStatus",correct?"Correct! "+q.explain:"Not quite. Review the lesson and try again.",!correct);$("completeLessonBtn").disabled=!correct};root.appendChild(btn)}
+$("backToCourses").onclick=()=>{$("courseWorkspace").classList.add("hidden");activeCourseId=null};
+$("courseSearch").oninput=renderCourses;
+$("completeLessonBtn").onclick=async()=>{if(!activeCourseId)return;const done=learningProgress[activeCourseId]||[];if(done.includes(activeLessonIndex)){status("lessonStatus","This lesson is already marked complete.");return}const updated=[...done,activeLessonIndex];try{await setDoc(doc(db,"learningProgress",currentUser.uid+"_"+activeCourseId),{uid:currentUser.uid,courseId:activeCourseId,completed:updated,updatedAt:serverTimestamp()},{merge:true});learningProgress[activeCourseId]=updated;renderLearningCourse();renderCourses();renderLearningStats();status("lessonStatus","Progress saved to your QUIRI TECH account.")}catch(e){status("lessonStatus",errorText(e),true)}};
+$("nextLessonBtn").onclick=()=>{const c=courseById(activeCourseId);if(c&&activeLessonIndex<c.lessons.length-1){activeLessonIndex++;renderLearningCourse()}};
+$("postDiscussionBtn").onclick=async()=>{const value=$("discussionText").value.trim();if(!value){status("discussionStatus","Write a question or contribution first.",true);return}$("postDiscussionBtn").disabled=true;try{await addDoc(collection(db,"learningDiscussions"),{uid:currentUser.uid,name:currentProfile.name||currentUser.displayName||"Learner",topic:$("discussionTopic").value,text:value,createdAt:serverTimestamp()});$("discussionText").value="";status("discussionStatus","Your contribution has been shared.");loadLearningDiscussions()}catch(e){status("discussionStatus",errorText(e),true)}finally{$("postDiscussionBtn").disabled=false}};
+async function loadLearningDiscussions(){const root=$("discussionList");if(!root)return;root.textContent="Loading discussions...";try{const snap=await getDocs(query(collection(db,"learningDiscussions"),orderBy("createdAt","desc"),limit(30)));root.innerHTML="";snap.forEach(d=>{const x=d.data(),item=document.createElement("article");item.className="discussion-item";item.innerHTML=`<span class="tag">${safeText(x.topic||"General")}</span><strong> ${safeText(x.name||"Learner")}</strong><p>${safeText(x.text||"")}</p>`;root.appendChild(item)});if(!root.children.length)root.textContent="No discussions yet. Start the first one!"}catch(e){root.textContent=errorText(e)}}
+async function renderStudyGroups(){const root=$("studyGroups");if(!root||!currentUser)return;root.innerHTML="";let joined=new Set();try{const snap=await getDocs(query(collection(db,"studyGroupMembers"),where("uid","==",currentUser.uid)));snap.forEach(d=>joined.add(d.data().groupId))}catch(e){status("groupStatus","Could not load group memberships: "+errorText(e),true)}studyGroupData.forEach(g=>{const card=document.createElement("article");card.className="course-card";card.innerHTML=`<h3>${safeText(g.name)}</h3><p>${safeText(g.desc)}</p><button class="secondary">${joined.has(g.id)?"Joined ✓":"Join group"}</button>`;const button=card.querySelector("button");button.disabled=joined.has(g.id);button.onclick=async()=>{button.disabled=true;try{await setDoc(doc(db,"studyGroupMembers",currentUser.uid+"_"+g.id),{uid:currentUser.uid,groupId:g.id,groupName:g.name,joinedAt:serverTimestamp()},{merge:true});button.textContent="Joined ✓";status("groupStatus","You joined "+g.name)}catch(e){button.disabled=false;status("groupStatus",errorText(e),true)}};root.appendChild(card)})}
+
+
+// ---------------- QUIRI TECH Learning Studio (local-first tools) ----------------
+const STUDIO_DEFAULT = `<!DOCTYPE html>
+<html>
+<head>
+<style>
+body { font-family: Arial; padding: 20px; background: #eef8f5; }
+h1 { color: #087f70; }
+</style>
+</head>
+<body>
+<h1>Hello QUIRI TECH!</h1>
+<p>I am building my first project.</p>
+</body>
+</html>`;
+function localRead(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch(e){return fallback}}
+function localWrite(key,value){try{localStorage.setItem(key,value);return true}catch(e){return false}}
+function initStudio(){
+ const code=$("studioCode"),notes=$("studyNotes");
+ if(!code||code.dataset.ready)return;
+ code.dataset.ready="yes";
+ code.value=localRead("quiriStudioCode",STUDIO_DEFAULT);
+ notes.value=localRead("quiriStudyNotes","");
+ $("runStudioCode").onclick=()=>{
+  const source=code.value;
+  $("studioPreview").srcdoc=source;
+  if(localWrite("quiriStudioCode",source))status("notesStatus","Preview updated. Your code was saved on this device.");
+  else status("notesStatus","Preview updated, but browser storage is unavailable.",true);
+ };
+ $("resetStudioCode").onclick=()=>{code.value=STUDIO_DEFAULT;$("studioPreview").srcdoc=STUDIO_DEFAULT;localWrite("quiriStudioCode",STUDIO_DEFAULT);status("notesStatus","Example restored.")};
+ $("saveStudyNotes").onclick=()=>{const ok=localWrite("quiriStudyNotes",notes.value);status("notesStatus",ok?"Notes saved on this device.":"Could not save notes. Check browser storage.",!ok)};
+ $("clearStudyNotes").onclick=()=>{if(confirm("Clear all your saved study notes on this device?")){notes.value="";localWrite("quiriStudyNotes","");status("notesStatus","Notes cleared.")}};
+ $("studioPreview").srcdoc=code.value;
+ initGoals();initChecklist();initStudioBackup();
+}
+function initStudioBackup(){
+ const exportBtn=$("exportStudioBackup"),importBtn=$("importStudioBackup"),fileInput=$("studioBackupFile");
+ if(!exportBtn||exportBtn.dataset.ready)return;exportBtn.dataset.ready="yes";
+ exportBtn.onclick=()=>{
+  const payload={app:"QUIRI TECH Learning Studio",version:1,exportedAt:new Date().toISOString(),code:$("studioCode").value,notes:$("studyNotes").value,goals:localRead("quiriStudyGoals","[]"),checklist:localRead("quiriProjectChecklist","[]")};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="quiri-tech-learning-backup.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);status("backupStatus","Your Learning Studio backup was exported.");
+ };
+ importBtn.onclick=()=>fileInput.click();
+ fileInput.onchange=async()=>{const file=fileInput.files?.[0];if(!file)return;try{
+  if(file.size>2*1024*1024)throw new Error("Backup file is too large.");
+  const data=JSON.parse(await file.text());if(data.app!=="QUIRI TECH Learning Studio"||data.version!==1)throw new Error("This is not a supported QUIRI TECH backup.");
+  if(typeof data.code==="string"){$("studioCode").value=data.code;localWrite("quiriStudioCode",data.code);$("studioPreview").srcdoc=data.code}
+  if(typeof data.notes==="string"){$("studyNotes").value=data.notes;localWrite("quiriStudyNotes",data.notes)}
+  if(typeof data.goals==="string"){const goals=JSON.parse(data.goals);if(!Array.isArray(goals))throw new Error("Goals data is invalid.");localWrite("quiriStudyGoals",JSON.stringify(goals));$("goalList").innerHTML="<div class=\"notice\">Goals restored. Reload the page to refresh this list.</div>"}
+  if(typeof data.checklist==="string"){const values=JSON.parse(data.checklist);if(!Array.isArray(values))throw new Error("Checklist data is invalid.");localWrite("quiriProjectChecklist",JSON.stringify(values));document.querySelectorAll(".project-step").forEach((b,i)=>b.checked=!!values[i]);const boxes=[...document.querySelectorAll(".project-step")],n=boxes.filter(b=>b.checked).length;$("checklistProgress").style.width=(n/boxes.length*100)+"%";$("checklistLabel").textContent=n+" of "+boxes.length+" steps complete"}
+  status("backupStatus","Backup imported successfully.");status("notesStatus","Your local learning work was restored.");
+ }catch(e){status("backupStatus",e.message||"Could not import this backup.",true)}finally{fileInput.value=""}};
+}
+function initGoals(){
+ const root=$("goalList");if(!root||root.dataset.ready)return;root.dataset.ready="yes";
+ let goals=[];try{goals=JSON.parse(localRead("quiriStudyGoals","[]"))}catch(e){}
+ const draw=()=>{
+  root.innerHTML="";
+  if(!goals.length){root.innerHTML='<div class="empty-state">Your goals will appear here.</div>';return}
+  goals.forEach((g,i)=>{
+   const row=document.createElement("div");row.className="user-row";
+   const label=document.createElement("label");label.style.flex="1";
+   const check=document.createElement("input");check.type="checkbox";check.checked=!!g.done;check.style.width="auto";check.style.marginRight="8px";
+   check.onchange=()=>{goals[i].done=check.checked;localWrite("quiriStudyGoals",JSON.stringify(goals));draw()};
+   const span=document.createElement("span");span.textContent=g.text;span.style.textDecoration=g.done?"line-through":"none";
+   label.append(check,span);
+   const del=document.createElement("button");del.className="danger";del.textContent="×";del.setAttribute("aria-label","Delete goal");del.onclick=()=>{goals.splice(i,1);localWrite("quiriStudyGoals",JSON.stringify(goals));draw()};
+   row.append(label,del);root.appendChild(row);
+  });
+ };
+ $("addGoalBtn").onclick=()=>{const field=$("goalInput"),value=field.value.trim();if(!value)return;if(goals.length>=20){alert("You can keep up to 20 goals here.");return}goals.push({text:value,done:false});field.value="";localWrite("quiriStudyGoals",JSON.stringify(goals));draw()};
+ draw();
+}
+function initChecklist(){
+ const boxes=[...document.querySelectorAll(".project-step")];if(!boxes.length||boxes[0].dataset.ready)return;
+ boxes[0].dataset.ready="yes";
+ let saved=[];try{saved=JSON.parse(localRead("quiriProjectChecklist","[]"))}catch(e){}
+ boxes.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=()=>{const values=boxes.map(x=>x.checked);localWrite("quiriProjectChecklist",JSON.stringify(values));update()};
+ });
+ function update(){const n=boxes.filter(x=>x.checked).length;$("checklistProgress").style.width=(n/boxes.length*100)+"%";$("checklistLabel").textContent=n+" of "+boxes.length+" steps complete"}
+ update();
+}
+const oldShowPanel=showPanel;
+showPanel=function(id){oldShowPanel(id);if(id==="studioPanel")initStudio()};
+
+
+// ---------------- QUIRI TECH secure AI + service configuration ----------------
+function backendBase(){
+ try{
+  const saved=(localStorage.getItem("quiriBackendBaseUrl")||"").trim();
+  if(!saved)throw new Error("QUIRI GPT is not connected yet. An authorised project administrator must deploy the secure AI backend and add its HTTPS address in Settings.");
+  const u=new URL(saved);
+  if(u.protocol!=="https:" && u.hostname!=="localhost" && u.hostname!=="127.0.0.1")throw new Error("Backend URL must use HTTPS.");
+  return u.origin;
+ }catch(e){throw new Error("Enter a valid HTTPS backend URL in Settings.");}
+}
+function loadBackendSettings(){
+ const field=$("backendBaseUrl");
+ if(field){try{field.value=localStorage.getItem("quiriBackendBaseUrl")||""}catch(e){}}
+}
+$("saveBackendUrl").onclick=()=>{
+ try{
+  const raw=$("backendBaseUrl").value.trim();
+  if(raw){
+   const u=new URL(raw);
+   if(!["https:","http:"].includes(u.protocol) || (u.protocol==="http:"&&!["localhost","127.0.0.1"].includes(u.hostname)))throw new Error("Use an HTTPS backend URL.");
+   localStorage.setItem("quiriBackendBaseUrl",u.origin);
+  }else localStorage.removeItem("quiriBackendBaseUrl");
+  status("backendStatus","Backend address saved on this device.");
+ }catch(e){status("backendStatus",e.message||"Could not save backend address.",true)}
+};
+loadBackendSettings();
+
+function appendAiMessage(role,text){
+ const box=$("aiChatBox");
+ const empty=box.querySelector(".empty-state");if(empty)empty.remove();
+ const item=document.createElement("div");item.className="bubble"+(role==="user"?" mine":"");
+ const who=document.createElement("strong");who.textContent=role==="user"?"You":"QUIRI GPT";
+ const body=document.createElement("p");body.textContent=String(text||"");
+ item.append(who,body);box.appendChild(item);box.scrollTop=box.scrollHeight;
+}
+$("sendAiBtn").onclick=async()=>{
+ const prompt=$("aiPrompt").value.trim();
+ if(!prompt){status("aiStatus","Write a question first.",true);return}
+ if(!currentUser){status("aiStatus","Please sign in first.",true);return}
+ const btn=$("sendAiBtn");btn.disabled=true;appendAiMessage("user",prompt);$("aiPrompt").value="";
+ status("aiStatus","QUIRI GPT is preparing a response...");
+ try{
+  const base=backendBase();
+  const token=await currentUser.getIdToken();
+  const response=await fetch(base.replace(/\/$/,"")+"/api/ai/chat",{
+   method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+   body:JSON.stringify({message:prompt,mode:$("aiMode").value,app:"QUIRI TECH"})
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||("AI service returned HTTP "+response.status));
+  const answer=typeof data.reply==="string"?data.reply:(typeof data.answer==="string"?data.answer:"");
+  if(!answer)throw new Error("The AI service did not return a reply. Check the backend response format.");
+  appendAiMessage("assistant",answer);status("aiStatus","Response received. Check important information before relying on it.");
+ }catch(e){
+  appendAiMessage("assistant","The secure AI service is not available yet. Your question has not been sent to an AI provider.");
+  status("aiStatus",e.message||"AI service is unavailable.",true);
+ }finally{btn.disabled=false}
+};
+$("aiPrompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("sendAiBtn").click()}});
+$("clearAiBtn").onclick=()=>{$("aiChatBox").innerHTML='<div class="empty-state">Chat cleared. Ask a new question whenever you are ready.</div>';status("aiStatus","")};
+$("paymentSetupInfo").onclick=()=>status("paymentStatus","Required: approved MTN MoMo merchant access, secure backend checkout endpoint, callback URL, server-side transaction verification, published terms/refund policy and adult/authorised business oversight.");
+
+// Membership preview: records a local request only; it never charges or activates a plan.
+document.querySelectorAll("[data-plan]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const plan=button.dataset.plan;
+  if(plan==="free"){
+   try{localStorage.setItem("quiriPlanInterest","free")}catch(e){}
+   $("planStatus").textContent="Free Learner selected. Your account remains on free access.";
+   return;
+  }
+  try{localStorage.setItem("quiriPlanInterest",plan)}catch(e){}
+  const label=plan==="plus-monthly"?"Learner Plus Monthly":plan==="plus-yearly"?"Learner Plus Yearly":plan==="school"?"School & Club":"Learner Plus";
+  $("planStatus").textContent=label+" information requested on this device. No payment has been taken and no paid features have been activated. An authorised adult/project administrator must complete pricing, terms and secure payment setup before subscriptions can begin.";
+ });
+});
+try{
+ const savedPlan=localStorage.getItem("quiriPlanInterest");
+ if(savedPlan==="free")$("planStatus").textContent="Free Learner selected. Your account remains on free access.";
+ else if(savedPlan==="plus"||savedPlan==="plus-monthly"||savedPlan==="plus-yearly")$("planStatus").textContent="Learner Plus plan information was requested on this device. No payment has been taken and no paid features have been activated.";
+ else if(savedPlan==="school")$("planStatus").textContent="School & Club information was requested on this device. No payment has been taken and no paid features have been activated.";
+}catch(e){}
+
+
+
+</script>
+</body>
+</html>
